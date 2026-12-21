@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PDF Highlighter Web</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+
+<div id="toolbar">
+  <label class="btn" for="file-input">PDFを開く</label>
+  <input id="file-input" type="file" accept="application/pdf">
+  <button id="btn-save" class="save">編集用保存(_01.pdf)</button>
+  <button id="btn-flat" class="save">印刷用保存(_01F.pdf)</button>
+  <div class="sep"></div>
+
+  <button id="btn-prev">前へ</button>
+  <span id="page-info">0 / 0</span>
+  <button id="btn-next">次へ</button>
+  <div class="sep"></div>
+
+  <button id="btn-zout">-</button>
+  <span id="zoom-info">100%</span>
+  <button id="btn-zin">+</button>
+  <button id="btn-zrst">100%</button>
+  <div class="sep"></div>
+
+  <button id="tool-yellow" class="active">黄</button>
+  <button id="tool-cyan">水色</button>
+  <button id="tool-pink">ピンク</button>
+  <button id="tool-red">赤枠</button>
+  <div class="sep"></div>
+
+  <button id="btn-width">太さ: 2.0pt</button>
+  <button id="btn-fill">赤枠: 透明/解答</button>
+  <div class="sep"></div>
+
+  <button id="btn-confirm">確定</button>
+  <button id="btn-del" class="danger">削除</button>
+  <button id="btn-undo">戻す</button>
+  <button id="btn-clear" class="danger">全消去</button>
+
+  <span id="status">PDFを開いてください</span>
+</div>
+
+<div id="viewer">
+  <div id="canvas-wrap">
+    <canvas id="pdf-canvas"></canvas>
+    <canvas id="overlay-canvas"></canvas>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

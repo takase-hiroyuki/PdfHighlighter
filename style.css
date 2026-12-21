@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  background: #2b2b2b;
+  color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: #1e1e1e;
+  border-bottom: 1px solid #444;
+  font-size: 13px;
+  z-index: 10;
+}
+button, label.btn {
+  background: #3a3a3a;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+button:hover, label.btn:hover { background: #4a4a4a; }
+button.active {
+  background: #0066cc;
+  border-color: #3399ff;
+  font-weight: bold;
+}
+button.danger { background: #7a2828; border-color: #a33; }
+button.save { background: #236b3c; border-color: #3a9c5c; }
+.sep { width: 1px; height: 22px; background: #555; margin: 0 2px; }
+#file-input { display: none; }
+#status { margin-left: auto; font-size: 12px; color: #ccc; }
+#viewer {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  touch-action: pan-x pan-y;
+}
+#canvas-wrap {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+}
+canvas { display: block; }
+#overlay-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  touch-action: none;
+}
